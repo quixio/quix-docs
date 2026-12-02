@@ -31,6 +31,8 @@ Example external image reference:
 dockerhub.io/myorg/my-service:1.2.3
 ```
 
+An image with the `latest` tag, or with no tag, pulls again each time a pod starts. Stopping and starting the deployment runs the newest image in the registry. Other tags and digests do not pull again when the node already has them. A `latest` image needs valid registry credentials at each pod start. If the credentials expire (for example, ECR tokens last 12 hours), the pod does not start. We recommend a unique tag or a digest for each build.
+
 ## Deployment Settings for External Images
 
 The deployment settings for external images are similar to application deployments, with slight differences. Below is a description of the main features:
