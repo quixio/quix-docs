@@ -74,10 +74,15 @@ This is the Quix Cloud changelog for the current year.
     - Fixed finished agent dev sessions staying **Running** after their pod exits.
     - Fixed stale cluster data and silent storage cards when cluster requests fail.
     - Fixed the Edit deployment size dialog overflowing its right edge.
+    - Fixed external images with the **`latest` tag** (or no tag) not being pulled again when a deployment is stopped and started, so it kept running the old image.
 - Users:
     - Fixed the **Users page** being slow to load, and its filter lagging, with many users.
     - Fixed invited users seeing onboarding and getting a project created for them.
     - Fixed the own-user avatar showing a broken image and missing last names showing "undefined".
+    - Fixed actions made with a **personal access token** (for example from the Quix CLI or Quix AI) showing as "Unknown" in the Audit page instead of the token's owner.
+- Replay:
+    - Fixed replays **dropping messages** while reading ahead, and playing dense data slower than the set speed.
+    - Fixed Restart not starting again from the beginning of the replay window, and Start, Stop, Pause and Restart conflicting when used close together.
 - Quix Lake:
     - Fixed the File Explorer not following every page of a long folder listing.
     - Fixed the lakehouse database connection failing when the catalog pool was full.
@@ -86,6 +91,7 @@ This is the Quix Cloud changelog for the current year.
     - Fixed OpenAI-backed dev sessions failing on some conversations.
     - Fixed token-based **Git access tests over `ssh://`** failing on the host key.
 - UI:
+    - Fixed **sign-in looping in Firefox** and ending with "Unable to complete sign in".
     - Fixed Pull request panel cards being clipped when opened over the pipeline view.
     - Fixed the icon picker offering icons that render blank.
 
